@@ -30,46 +30,48 @@ export default function LeadsList({ onNavigate }) {
       {/* Header */}
       <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
         <div>
-          <h2 className="text-2xl font-bold text-gray-900">Gestión de Leads</h2>
-          <p className="text-sm text-gray-600 mt-1">{filteredLeads.length} leads encontrados</p>
+          <h2 className="text-3xl font-bold text-slate-900">Gestión de Leads</h2>
+          <p className="text-slate-600 mt-1">{filteredLeads.length} leads encontrados de {mockLeads.length} totales</p>
         </div>
         <button
           onClick={() => onNavigate('lead-detail', { leadId: null })}
-          className="btn-primary flex items-center gap-2 w-fit"
+          className="btn-primary flex items-center gap-2 w-fit shadow-lg"
         >
           <Plus size={18} />
           Nuevo Lead
         </button>
       </div>
 
-      {/* Filters */}
-      <div className="card p-4 space-y-4">
-        <div className="flex items-center gap-2 mb-4">
-          <Filter size={18} className="text-gray-600" />
-          <h3 className="font-semibold text-gray-900">Filtros</h3>
+      {/* Filters Card */}
+      <div className="card-elevated p-6 space-y-4">
+        <div className="flex items-center gap-2 mb-2">
+          <div className="p-2 bg-sky-50 rounded-lg">
+            <Filter size={18} className="text-sky-600" />
+          </div>
+          <h3 className="font-semibold text-slate-900">Filtros Avanzados</h3>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
           <div>
-            <label className="block text-sm font-medium text-gray-700 mb-2">Buscar</label>
+            <label className="block text-sm font-medium text-slate-700 mb-2">Buscar Cliente</label>
             <div className="relative">
-              <Search size={18} className="absolute left-3 top-2.5 text-gray-400" />
+              <Search size={18} className="absolute left-3 top-3 text-slate-400" />
               <input
                 type="text"
                 placeholder="Nombre, email, teléfono..."
                 value={searchTerm}
                 onChange={(e) => setSearchTerm(e.target.value)}
-                className="w-full pl-10 pr-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                className="input-field pl-10"
               />
             </div>
           </div>
 
           <div>
-            <label className="block text-sm font-medium text-gray-700 mb-2">Estado</label>
+            <label className="block text-sm font-medium text-slate-700 mb-2">Estado del Lead</label>
             <select
               value={statusFilter}
               onChange={(e) => setStatusFilter(e.target.value)}
-              className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+              className="input-field"
             >
               {statuses.map(status => (
                 <option key={status.id} value={status.id}>{status.label}</option>
@@ -80,52 +82,52 @@ export default function LeadsList({ onNavigate }) {
       </div>
 
       {/* Leads Table */}
-      <div className="card overflow-hidden">
+      <div className="card-elevated overflow-hidden">
         <div className="overflow-x-auto">
           <table className="w-full text-sm">
-            <thead className="border-b border-gray-200 bg-gray-50">
+            <thead className="border-b border-slate-200 bg-slate-50/50">
               <tr>
-                <th className="px-6 py-4 text-left font-semibold text-gray-700">Cliente</th>
-                <th className="px-6 py-4 text-left font-semibold text-gray-700">Contacto</th>
-                <th className="px-6 py-4 text-left font-semibold text-gray-700">Ciudad</th>
-                <th className="px-6 py-4 text-left font-semibold text-gray-700">Tipo</th>
-                <th className="px-6 py-4 text-left font-semibold text-gray-700">Origen</th>
-                <th className="px-6 py-4 text-left font-semibold text-gray-700">Estado</th>
-                <th className="px-6 py-4 text-left font-semibold text-gray-700">Gestor</th>
-                <th className="px-6 py-4 text-left font-semibold text-gray-700">Acción</th>
+                <th className="px-6 py-4 text-left font-semibold text-slate-700">Cliente</th>
+                <th className="px-6 py-4 text-left font-semibold text-slate-700">Contacto</th>
+                <th className="px-6 py-4 text-left font-semibold text-slate-700">Ciudad</th>
+                <th className="px-6 py-4 text-left font-semibold text-slate-700">Tipo</th>
+                <th className="px-6 py-4 text-left font-semibold text-slate-700">Origen</th>
+                <th className="px-6 py-4 text-left font-semibold text-slate-700">Estado</th>
+                <th className="px-6 py-4 text-left font-semibold text-slate-700">Gestor</th>
+                <th className="px-6 py-4 text-center font-semibold text-slate-700">Acción</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-gray-200">
+            <tbody className="divide-y divide-slate-200">
               {filteredLeads.map(lead => (
-                <tr key={lead.id} className="hover:bg-gray-50">
+                <tr key={lead.id} className="hover:bg-slate-50/50 transition-colors">
                   <td className="px-6 py-4">
-                    <p className="font-medium text-gray-900">{lead.name}</p>
-                    <p className="text-xs text-gray-500">{lead.franchise}</p>
+                    <p className="font-semibold text-slate-900">{lead.name}</p>
+                    <p className="text-xs text-slate-500 mt-1">{lead.franchise}</p>
                   </td>
                   <td className="px-6 py-4">
-                    <p className="text-gray-600">{lead.email}</p>
-                    <p className="text-xs text-gray-500">{lead.phone}</p>
+                    <p className="text-slate-600">{lead.email}</p>
+                    <p className="text-xs text-slate-500">{lead.phone}</p>
                   </td>
-                  <td className="px-6 py-4 text-gray-600">{lead.city}</td>
-                  <td className="px-6 py-4 text-gray-600">
-                    <span className="px-3 py-1 bg-blue-50 text-blue-700 rounded-full text-xs font-medium">
+                  <td className="px-6 py-4 text-slate-600">{lead.city}</td>
+                  <td className="px-6 py-4">
+                    <span className="px-3 py-1 bg-sky-50 text-sky-700 rounded-full text-xs font-semibold border border-sky-200">
                       {lead.type === 'vivienda' ? 'Vivienda' :
                        lead.type === 'oficina' ? 'Oficina' :
                        lead.type === 'local_comercial' ? 'Local Comercial' :
                        'Apartamento'}
                     </span>
                   </td>
-                  <td className="px-6 py-4 text-gray-600">{lead.origin}</td>
+                  <td className="px-6 py-4 text-slate-600">{lead.origin}</td>
                   <td className="px-6 py-4">
                     <Badge status={lead.status} />
                   </td>
-                  <td className="px-6 py-4 text-gray-600 text-xs">{lead.commercialManager}</td>
-                  <td className="px-6 py-4">
+                  <td className="px-6 py-4 text-slate-600 text-xs font-medium">{lead.commercialManager}</td>
+                  <td className="px-6 py-4 text-center">
                     <button
                       onClick={() => onNavigate('lead-detail', { leadId: lead.id })}
-                      className="text-blue-600 hover:text-blue-700 font-medium text-xs"
+                      className="text-sky-600 hover:text-sky-700 hover:bg-sky-50 font-semibold text-xs px-3 py-1 rounded transition-colors"
                     >
-                      Ver →
+                      Ver
                     </button>
                   </td>
                 </tr>
