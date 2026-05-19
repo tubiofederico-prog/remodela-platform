@@ -30,18 +30,19 @@ Prototipo visual funcional de una plataforma SaaS para estandarizar y digitaliza
 
 ## 🚀 Tecnología
 
-- **Frontend**: React 18
-- **Styling**: Tailwind CSS
+- **Frontend**: React 18 + React Router v7
+- **Styling**: Tailwind CSS + PostCSS
 - **Icons**: Lucide React
-- **Build Tool**: Vite
+- **Build Tool**: Vite 5
 - **Data**: Mock data realista (sin backend)
+- **TypeScript**: No implementado aún (próxima mejora)
 
 ## 📁 Estructura del Proyecto
 
 ```
 remodela-platform/
 ├── src/
-│   ├── pages/              # Páginas principales
+│   ├── pages/              # Páginas/vistas principales
 │   │   ├── Dashboard.jsx
 │   │   ├── LeadsList.jsx
 │   │   ├── LeadDetail.jsx
@@ -60,13 +61,26 @@ remodela-platform/
 │   │   ├── StatCard.jsx
 │   │   ├── Badge.jsx
 │   │   └── ConversionChart.jsx
+│   ├── layouts/            # Layouts envolventes
+│   │   └── AppLayout.jsx   # Layout principal con Sidebar + Header
+│   ├── routes/             # Configuración de rutas
+│   │   └── router.jsx      # Router centralizado con React Router
+│   ├── hooks/              # Custom hooks
+│   │   └── useNavigation.js # Hook para navegación consistente
+│   ├── config/             # Configuración centralizada
+│   │   └── constants.js    # Constantes y rutas
 │   ├── data/               # Datos mock
 │   │   └── mockData.js
-│   ├── App.jsx            # Componente principal
-│   ├── main.jsx           # Entry point
-│   └── index.css          # Estilos globales
+│   ├── utils/              # Funciones utilitarias
+│   ├── App.jsx             # Componente principal
+│   ├── main.jsx            # Entry point
+│   └── index.css           # Estilos globales
+├── .env.example            # Variables de entorno de ejemplo
+├── .gitignore
+├── CLAUDE.md               # Documentación para desarrollo
+├── README.md               # Este archivo
 ├── index.html
-├── vite.config.js
+├── vite.config.js          # Config Vite con aliases
 ├── tailwind.config.js
 ├── postcss.config.js
 └── package.json

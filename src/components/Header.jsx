@@ -1,18 +1,24 @@
+import { useLocation } from 'react-router-dom'
 import { Menu, User, LogOut, Bell, Settings, ChevronDown } from 'lucide-react'
 import { useState } from 'react'
 
-export default function Header({ currentPage, setMobileMenuOpen }) {
+export default function Header({ setMobileMenuOpen }) {
+  const location = useLocation()
   const [showUserMenu, setShowUserMenu] = useState(false)
 
-  const pageTitle = {
-    dashboard: 'Dashboard',
-    leads: 'Gestión de Leads',
-    appointments: 'Agenda de Citas',
-    projects: 'Proyectos',
-    budgets: 'Presupuestos',
-    clients: 'Portal del Cliente',
-    'franchise-control': 'Control de Franquicias',
-    'franchisee-portal': 'Panel del Franquiciado'
+  const pageTitles = {
+    '/': 'Dashboard',
+    '/leads': 'Gestión de Leads',
+    '/appointments': 'Agenda de Citas',
+    '/projects': 'Proyectos',
+    '/budgets': 'Presupuestos',
+    '/clients': 'Portal del Cliente',
+    '/franchise-control': 'Control de Franquicias',
+    '/franchisee-portal': 'Panel del Franquiciado',
+  }
+
+  const getPageTitle = () => {
+    return pageTitles[location.pathname] || 'REMODELA'
   }
 
   return (
@@ -27,7 +33,7 @@ export default function Header({ currentPage, setMobileMenuOpen }) {
             <Menu size={24} />
           </button>
           <h1 className="text-2xl font-bold bg-gradient-to-r from-slate-900 to-slate-700 bg-clip-text text-transparent">
-            {pageTitle[currentPage] || 'REMODELA'}
+            {getPageTitle()}
           </h1>
         </div>
 

@@ -1,15 +1,19 @@
-import { BarChart3, Users, Calendar, Hammer, DollarSign, Building2, Settings, FileText, X, ChevronRight } from 'lucide-react'
+import { useNavigate, useLocation } from 'react-router-dom'
+import { BarChart3, Users, Calendar, Hammer, DollarSign, Building2, Settings, X, ChevronRight } from 'lucide-react'
 
-export default function Sidebar({ currentPage, onNavigate, mobileMenuOpen, setMobileMenuOpen }) {
+export default function Sidebar({ mobileMenuOpen, setMobileMenuOpen }) {
+  const navigate = useNavigate()
+  const location = useLocation()
+
   const menuItems = [
-    { id: 'dashboard', label: 'Dashboard', icon: BarChart3, section: 'principal' },
-    { id: 'leads', label: 'Leads CRM', icon: Users, section: 'comercial' },
-    { id: 'appointments', label: 'Citas', icon: Calendar, section: 'comercial' },
-    { id: 'projects', label: 'Proyectos', icon: Hammer, section: 'proyectos' },
-    { id: 'budgets', label: 'Presupuestos', icon: DollarSign, section: 'proyectos' },
-    { id: 'clients', label: 'Clientes', icon: Users, section: 'cliente' },
-    { id: 'franchise-control', label: 'Control Franquicias', icon: Building2, section: 'control' },
-    { id: 'franchisee-portal', label: 'Panel Franquiciado', icon: Settings, section: 'control' },
+    { path: '/', label: 'Dashboard', icon: BarChart3, section: 'principal' },
+    { path: '/leads', label: 'Leads CRM', icon: Users, section: 'comercial' },
+    { path: '/appointments', label: 'Citas', icon: Calendar, section: 'comercial' },
+    { path: '/projects', label: 'Proyectos', icon: Hammer, section: 'proyectos' },
+    { path: '/budgets', label: 'Presupuestos', icon: DollarSign, section: 'proyectos' },
+    { path: '/clients', label: 'Clientes', icon: Users, section: 'cliente' },
+    { path: '/franchise-control', label: 'Control Franquicias', icon: Building2, section: 'control' },
+    { path: '/franchisee-portal', label: 'Panel Franquiciado', icon: Settings, section: 'control' },
   ]
 
   const sectionLabels = {
@@ -17,19 +21,19 @@ export default function Sidebar({ currentPage, onNavigate, mobileMenuOpen, setMo
     comercial: 'COMERCIAL',
     proyectos: 'PROYECTOS',
     cliente: 'CLIENTE',
-    control: 'ADMINISTRACIÓN'
+    control: 'ADMINISTRACIÓN',
   }
 
   const groupedItems = {}
-  menuItems.forEach(item => {
+  menuItems.forEach((item) => {
     if (!groupedItems[item.section]) {
       groupedItems[item.section] = []
     }
     groupedItems[item.section].push(item)
   })
 
-  const handleNavigate = (id) => {
-    onNavigate(id)
+  const handleNavigate = (path) => {
+    navigate(path)
     setMobileMenuOpen(false)
   }
 
@@ -79,13 +83,13 @@ export default function Sidebar({ currentPage, onNavigate, mobileMenuOpen, setMo
                 {sectionLabels[section]}
               </h3>
               <div className="space-y-1.5">
-                {items.map(item => {
+                {items.map((item) => {
                   const Icon = item.icon
-                  const isActive = currentPage === item.id
+                  const isActive = location.pathname === item.path
                   return (
                     <button
-                      key={item.id}
-                      onClick={() => handleNavigate(item.id)}
+                      key={item.path}
+                      onClick={() => handleNavigate(item.path)}
                       className={`w-full flex items-center justify-between px-4 py-2.5 rounded-lg transition-all duration-300 group ${
                         isActive
                           ? 'bg-gradient-to-r from-sky-500 to-blue-600 text-white shadow-lg shadow-blue-500/30'
