@@ -1,15 +1,18 @@
+import { useNavigate, useParams } from 'react-router-dom'
 import { ArrowLeft, Download, Send, Eye } from 'lucide-react'
 import Badge from '../components/Badge'
 import { mockBudgets } from '../data/mockData'
 
-export default function BudgetDetail({ budgetId, onNavigate }) {
-  const budget = mockBudgets.find(b => b.id === parseInt(budgetId))
+export default function BudgetDetail() {
+  const navigate = useNavigate()
+  const { id } = useParams()
+  const budget = mockBudgets.find(b => b.id === parseInt(id))
 
   if (!budget) {
     return (
       <div className="p-6">
         <button
-          onClick={() => onNavigate('budgets')}
+          onClick={() => navigate('/budgets')}
           className="flex items-center gap-2 text-blue-600 hover:text-blue-700 mb-6"
         >
           <ArrowLeft size={18} />
@@ -30,7 +33,7 @@ export default function BudgetDetail({ budgetId, onNavigate }) {
     <div className="p-6 space-y-6">
       {/* Header */}
       <button
-        onClick={() => onNavigate('budgets')}
+        onClick={() => navigate('/budgets')}
         className="flex items-center gap-2 text-blue-600 hover:text-blue-700 mb-4"
       >
         <ArrowLeft size={18} />
@@ -140,7 +143,7 @@ export default function BudgetDetail({ budgetId, onNavigate }) {
         <div className="space-y-6">
           {/* Client View Button */}
           <button
-            onClick={() => onNavigate('budget-client-view', { budgetId: budget.id })}
+            onClick={() => navigate(`/budgets/${budget.id}/client-view`)}
             className="w-full btn-secondary flex items-center justify-center gap-2"
           >
             <Eye size={18} />

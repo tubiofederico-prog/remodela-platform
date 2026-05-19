@@ -1,8 +1,10 @@
+import { useNavigate } from 'react-router-dom'
 import { Calendar, FileText, Users, TrendingUp, AlertCircle } from 'lucide-react'
 import Badge from '../components/Badge'
 import { mockLeads, mockAppointments, mockProjects } from '../data/mockData'
 
-export default function FranchiseePortal({ onNavigate }) {
+export default function FranchiseePortal() {
+  const navigate = useNavigate()
   // Filter for specific franchise
   const franchiseLeads = mockLeads.filter(l => l.franchise === 'REMODELA Caracas')
   const franchiseAppointments = mockAppointments.filter(a => a.commercialManager === 'María González')
@@ -103,19 +105,19 @@ export default function FranchiseePortal({ onNavigate }) {
             <h3 className="font-semibold text-gray-900 mb-4">Acciones Rápidas</h3>
             <div className="space-y-3">
               <button
-                onClick={() => onNavigate('appointments')}
+                onClick={() => navigate('/appointments')}
                 className="w-full py-2 px-4 bg-blue-50 text-blue-600 rounded-lg hover:bg-blue-100 transition-colors font-medium text-sm"
               >
                 Ver Citas del Día
               </button>
               <button
-                onClick={() => onNavigate('leads')}
+                onClick={() => navigate('/leads')}
                 className="w-full py-2 px-4 bg-green-50 text-green-600 rounded-lg hover:bg-green-100 transition-colors font-medium text-sm"
               >
                 Gestionar Leads
               </button>
               <button
-                onClick={() => onNavigate('projects')}
+                onClick={() => navigate('/projects')}
                 className="w-full py-2 px-4 bg-orange-50 text-orange-600 rounded-lg hover:bg-orange-100 transition-colors font-medium text-sm"
               >
                 Mis Proyectos

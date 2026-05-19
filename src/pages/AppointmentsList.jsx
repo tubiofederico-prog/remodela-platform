@@ -1,10 +1,13 @@
 import { useState } from 'react'
-import { Calendar, Clock, MapPin, CheckCircle, X } from 'lucide-react'
+import { useNavigate } from 'react-router-dom'
+import { Calendar, Clock, MapPin, CheckCircle, X, ExternalLink } from 'lucide-react'
 import Badge from '../components/Badge'
 import { mockAppointments } from '../data/mockData'
 
 export default function AppointmentsList() {
+  const navigate = useNavigate()
   const [selectedDate, setSelectedDate] = useState('all')
+  const [completedAppointments, setCompletedAppointments] = useState(new Set())
 
   const appointmentsByStatus = {
     pendiente: mockAppointments.filter(a => a.status === 'pendiente'),
@@ -13,40 +16,66 @@ export default function AppointmentsList() {
     cancelada: mockAppointments.filter(a => a.status === 'cancelada')
   }
 
-  const AppointmentCard = ({ appointment }) => (
-    <div className="card p-4 hover:shadow-md transition-shadow">
-      <div className="flex items-start justify-between mb-3">
-        <div>
-          <h4 className="font-semibold text-gray-900">{appointment.clientName}</h4>
-          <p className="text-xs text-gray-600 mt-1">{appointment.commercialManager}</p>
-        </div>
-        <Badge status={appointment.status} />
-      </div>
+  const AppointmentCard = ({ appointment }) => {
+    const isCompleted = completedAppointments.has(appointment.id)
 
-      <div className="space-y-2 text-sm text-gray-600">
-        <div className="flex items-center gap-2">
-          <Calendar size={16} className="text-blue-600" />
-          <span>{appointment.date}</span>
-        </div>
-        <div className="flex items-center gap-2">
-          <Clock size={16} className="text-blue-600" />
-          <span>{appointment.time}</span>
-        </div>
-        <div className="flex items-center gap-2">
-          <MapPin size={16} className="text-blue-600" />
-          <span>{appointment.location}</span>
-        </div>
-      </div>
+    const handleCompleteAppointment = () => {
+      setCompletedAppointments(prev => {
+        const newSet = new Set(prev)
+        newSet.add(appointment.id)
+        return newSet
+      })
+    }
 
-      <div className="mt-4 pt-4 border-t border-gray-200">
-        <p className="text-xs text-gray-600 mb-3">{appointment.notes}</p>
-        <button className="w-full px-3 py-2 bg-green-50 text-green-700 rounded-lg hover:bg-green-100 transition-colors text-xs font-medium flex items-center justify-center gap-2">
-          <CheckCircle size={16} />
-          Marcar como realizada
-        </button>
+    return (
+      <div className={`card p-4 hover:shadow-md transition-all ${isCompleted ? 'opacity-75 bg-green-50' : ''}`}>
+        <div className="flex items-start justify-between mb-3">
+          <div className="flex-1">
+            <h4 className="font-semibold text-gray-900">{appointment.clientName}</h4>
+            <p className="text-xs text-gray-600 mt-1">{appointment.commercialManager}</p>
+          </div>
+          <Badge status={isCompleted ? 'realizada' : appointment.status} />
+        </div>
+
+        <div className="space-y-2 text-sm text-gray-600">
+          <div className="flex items-center gap-2">
+            <Calendar size={16} className="text-blue-600" />
+            <span>{appointment.date}</span>
+          </div>
+          <div className="flex items-center gap-2">
+            <Clock size={16} className="text-blue-600" />
+            <span>{appointment.time}</span>
+          </div>
+          <div className="flex items-center gap-2">
+            <MapPin size={16} className="text-blue-600" />
+            <span>{appointment.location}</span>
+          </div>
+        </div>
+
+        <div className="mt-4 pt-4 border-t border-gray-200">
+          <p className="text-xs text-gray-600 mb-3">{appointment.notes}</p>
+          <div className="flex gap-2">
+            <button
+              onClick={() => navigate(`/leads/${appointment.leadId}`)}
+              className="flex-1 px-3 py-2 bg-blue-50 text-blue-700 rounded-lg hover:bg-blue-100 transition-colors text-xs font-medium flex items-center justify-center gap-2"
+            >
+              <ExternalLink size={14} />
+              Ver Lead
+            </button>
+            {!isCompleted && (
+              <button
+                onClick={handleCompleteAppointment}
+                className="flex-1 px-3 py-2 bg-green-50 text-green-700 rounded-lg hover:bg-green-100 transition-colors text-xs font-medium flex items-center justify-center gap-2"
+              >
+                <CheckCircle size={16} />
+                Completar
+              </button>
+            )}
+          </div>
+        </div>
       </div>
-    </div>
-  )
+    )
+  }
 
   return (
     <div className="p-6 space-y-6">

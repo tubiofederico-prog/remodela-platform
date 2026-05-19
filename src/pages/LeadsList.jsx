@@ -1,9 +1,11 @@
 import { useState } from 'react'
+import { useNavigate } from 'react-router-dom'
 import { Search, Plus, Filter } from 'lucide-react'
 import Badge from '../components/Badge'
 import { mockLeads } from '../data/mockData'
 
-export default function LeadsList({ onNavigate }) {
+export default function LeadsList() {
+  const navigate = useNavigate()
   const [searchTerm, setSearchTerm] = useState('')
   const [statusFilter, setStatusFilter] = useState('all')
 
@@ -34,7 +36,7 @@ export default function LeadsList({ onNavigate }) {
           <p className="text-slate-600 mt-1">{filteredLeads.length} leads encontrados de {mockLeads.length} totales</p>
         </div>
         <button
-          onClick={() => onNavigate('lead-detail', { leadId: null })}
+          onClick={() => navigate('/leads/new')}
           className="btn-primary flex items-center gap-2 w-fit shadow-lg"
         >
           <Plus size={18} />
@@ -124,7 +126,7 @@ export default function LeadsList({ onNavigate }) {
                   <td className="px-6 py-4 text-slate-600 text-xs font-medium">{lead.commercialManager}</td>
                   <td className="px-6 py-4 text-center">
                     <button
-                      onClick={() => onNavigate('lead-detail', { leadId: lead.id })}
+                      onClick={() => navigate(`/leads/${lead.id}`)}
                       className="text-sky-600 hover:text-sky-700 hover:bg-sky-50 font-semibold text-xs px-3 py-1 rounded transition-colors"
                     >
                       Ver

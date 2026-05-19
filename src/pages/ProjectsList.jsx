@@ -1,9 +1,11 @@
 import { useState } from 'react'
+import { useNavigate } from 'react-router-dom'
 import { Plus, TrendingUp } from 'lucide-react'
 import Badge from '../components/Badge'
 import { mockProjects } from '../data/mockData'
 
-export default function ProjectsList({ onNavigate }) {
+export default function ProjectsList() {
+  const navigate = useNavigate()
   const [statusFilter, setStatusFilter] = useState('all')
 
   const statuses = [
@@ -34,7 +36,7 @@ export default function ProjectsList({ onNavigate }) {
           <p className="text-sm text-gray-600 mt-1">{filteredProjects.length} proyectos</p>
         </div>
         <button
-          onClick={() => onNavigate('project-detail', { projectId: null })}
+          onClick={() => navigate('/projects/new')}
           className="btn-primary flex items-center gap-2 w-fit"
         >
           <Plus size={18} />
@@ -58,7 +60,7 @@ export default function ProjectsList({ onNavigate }) {
       {/* Projects Grid */}
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
         {filteredProjects.map(project => (
-          <div key={project.id} className="card p-6 hover:shadow-lg transition-shadow cursor-pointer" onClick={() => onNavigate('project-detail', { projectId: project.id })}>
+          <div key={project.id} className="card p-6 hover:shadow-lg transition-shadow cursor-pointer" onClick={() => navigate(`/projects/${project.id}`)}>
             {/* Header */}
             <div className="mb-4">
               <h3 className="font-semibold text-gray-900 line-clamp-2">{project.name}</h3>

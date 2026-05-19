@@ -1,15 +1,18 @@
+import { useNavigate, useParams } from 'react-router-dom'
 import { ArrowLeft, Phone, Mail, MapPin, Calendar, FileText } from 'lucide-react'
 import Badge from '../components/Badge'
 import { mockLeads, mockAppointments, mockProjects } from '../data/mockData'
 
-export default function LeadDetail({ leadId, onNavigate }) {
-  const lead = mockLeads.find(l => l.id === parseInt(leadId))
+export default function LeadDetail() {
+  const navigate = useNavigate()
+  const { id } = useParams()
+  const lead = mockLeads.find(l => l.id === parseInt(id))
 
   if (!lead) {
     return (
       <div className="p-6">
         <button
-          onClick={() => onNavigate('leads')}
+          onClick={() => navigate('/leads')}
           className="flex items-center gap-2 text-blue-600 hover:text-blue-700 mb-6"
         >
           <ArrowLeft size={18} />
@@ -29,7 +32,7 @@ export default function LeadDetail({ leadId, onNavigate }) {
     <div className="p-6 space-y-6">
       {/* Header */}
       <button
-        onClick={() => onNavigate('leads')}
+        onClick={() => navigate('/leads')}
         className="flex items-center gap-2 text-blue-600 hover:text-blue-700 mb-4"
       >
         <ArrowLeft size={18} />

@@ -2,7 +2,7 @@ import { AlertCircle, TrendingUp } from 'lucide-react'
 import Badge from '../components/Badge'
 import { mockFranchises } from '../data/mockData'
 
-export default function FranchiseControl({ onNavigate }) {
+export default function FranchiseControl() {
   const getPerformanceColor = (performance) => {
     if (performance < 50) return 'bg-red-50 border-red-200'
     if (performance < 75) return 'bg-yellow-50 border-yellow-200'

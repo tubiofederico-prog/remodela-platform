@@ -1,10 +1,12 @@
+import { useNavigate } from 'react-router-dom'
 import { Users, TrendingUp, Calendar, FileText, CheckCircle, Hammer, AlertCircle, ArrowUpRight, ArrowDownRight } from 'lucide-react'
 import StatCard from '../components/StatCard'
 import ConversionChart from '../components/ConversionChart'
 import Badge from '../components/Badge'
 import { mockLeads, mockProjects, mockBudgets, mockAppointments } from '../data/mockData'
 
-export default function Dashboard({ onNavigate }) {
+export default function Dashboard() {
+  const navigate = useNavigate()
   const stats = {
     totalLeads: mockLeads.length,
     activeOpportunities: mockLeads.filter(l => ['contactado', 'cita_agendada', 'visita_realizada'].includes(l.status)).length,
@@ -158,7 +160,7 @@ export default function Dashboard({ onNavigate }) {
         <div className="p-6 border-b border-slate-200 flex items-center justify-between">
           <h3 className="text-lg font-semibold text-slate-900">Últimos Leads</h3>
           <button
-            onClick={() => onNavigate('leads')}
+            onClick={() => navigate('/leads')}
             className="text-sm text-sky-600 hover:text-sky-700 font-semibold flex items-center gap-1 group"
           >
             Ver todos
@@ -179,7 +181,7 @@ export default function Dashboard({ onNavigate }) {
             </thead>
             <tbody className="divide-y divide-slate-200">
               {recentLeads.map(lead => (
-                <tr key={lead.id} className="hover:bg-slate-50/50 cursor-pointer transition-colors" onClick={() => onNavigate('lead-detail', { leadId: lead.id })}>
+                <tr key={lead.id} className="hover:bg-slate-50/50 cursor-pointer transition-colors" onClick={() => navigate(`/leads/${lead.id}`)}>
                   <td className="px-6 py-4 font-medium text-slate-900">{lead.name}</td>
                   <td className="px-6 py-4 text-slate-600 text-xs">{lead.email}</td>
                   <td className="px-6 py-4 text-slate-600">{lead.city}</td>

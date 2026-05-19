@@ -1,17 +1,20 @@
 import { useState } from 'react'
+import { useNavigate, useParams } from 'react-router-dom'
 import { ArrowLeft, Calendar, DollarSign, Users, MapPin, Image as ImageIcon, FileText, MessageSquare } from 'lucide-react'
 import Badge from '../components/Badge'
 import { mockProjects, mockProgressUpdates, mockModifications } from '../data/mockData'
 
-export default function ProjectDetail({ projectId, onNavigate }) {
+export default function ProjectDetail() {
+  const navigate = useNavigate()
+  const { id } = useParams()
   const [activeTab, setActiveTab] = useState('general')
-  const project = mockProjects.find(p => p.id === parseInt(projectId))
+  const project = mockProjects.find(p => p.id === parseInt(id))
 
   if (!project) {
     return (
       <div className="p-6">
         <button
-          onClick={() => onNavigate('projects')}
+          onClick={() => navigate('/projects')}
           className="flex items-center gap-2 text-blue-600 hover:text-blue-700 mb-6"
         >
           <ArrowLeft size={18} />
@@ -37,7 +40,7 @@ export default function ProjectDetail({ projectId, onNavigate }) {
     <div className="p-6 space-y-6">
       {/* Header */}
       <button
-        onClick={() => onNavigate('projects')}
+        onClick={() => navigate('/projects')}
         className="flex items-center gap-2 text-blue-600 hover:text-blue-700 mb-4"
       >
         <ArrowLeft size={18} />

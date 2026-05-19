@@ -1,8 +1,10 @@
+import { useNavigate } from 'react-router-dom'
 import { Eye, Download, MessageSquare, CheckCircle } from 'lucide-react'
 import Badge from '../components/Badge'
 import { mockProjects, mockBudgets } from '../data/mockData'
 
-export default function ClientPortal({ onNavigate }) {
+export default function ClientPortal() {
+  const navigate = useNavigate()
   const clientProjects = mockProjects
 
   return (
@@ -77,7 +79,7 @@ export default function ClientPortal({ onNavigate }) {
               {/* Actions */}
               <div className="flex gap-2 flex-wrap md:flex-col md:gap-2 md:min-w-max">
                 <button
-                  onClick={() => onNavigate('project-detail', { projectId: project.id })}
+                  onClick={() => navigate(`/projects/${project.id}`)}
                   className="flex-1 md:flex-none px-4 py-2 bg-blue-50 text-blue-600 rounded-lg hover:bg-blue-100 transition-colors font-medium text-sm flex items-center justify-center gap-2"
                 >
                   <Eye size={16} />

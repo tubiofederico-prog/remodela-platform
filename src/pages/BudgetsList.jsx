@@ -1,8 +1,10 @@
+import { useNavigate } from 'react-router-dom'
 import { DollarSign, Eye } from 'lucide-react'
 import Badge from '../components/Badge'
 import { mockBudgets } from '../data/mockData'
 
-export default function BudgetsList({ onNavigate }) {
+export default function BudgetsList() {
+  const navigate = useNavigate()
   return (
     <div className="p-6 space-y-6">
       {/* Header */}
@@ -94,7 +96,7 @@ export default function BudgetsList({ onNavigate }) {
                   <td className="px-6 py-4 text-gray-600">{budget.createdAt}</td>
                   <td className="px-6 py-4">
                     <button
-                      onClick={() => onNavigate('budget-detail', { budgetId: budget.id })}
+                      onClick={() => navigate(`/budgets/${budget.id}`)}
                       className="flex items-center gap-2 text-blue-600 hover:text-blue-700 font-medium text-xs"
                     >
                       <Eye size={16} />

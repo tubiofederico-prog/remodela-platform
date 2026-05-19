@@ -1,10 +1,12 @@
 import { useState } from 'react'
+import { useParams } from 'react-router-dom'
 import { Download, MessageSquare, Edit } from 'lucide-react'
 import { mockBudgets, mockProjects } from '../data/mockData'
 
-export default function BudgetClientView({ budgetId }) {
+export default function BudgetClientView() {
+  const { id } = useParams()
   const [showModificationForm, setShowModificationForm] = useState(false)
-  const budget = mockBudgets.find(b => b.id === parseInt(budgetId))
+  const budget = mockBudgets.find(b => b.id === parseInt(id))
   const project = mockProjects.find(p => p.id === budget.projectId)
 
   if (!budget || !project) return null
